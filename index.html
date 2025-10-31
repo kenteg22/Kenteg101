@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenteg - Renewable Energy Innovation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #004d99;
+            --accent-yellow: #ffcc00;
+            --accent-green: #33cc33;
+            --dark-bg: #0a1929;
+            --light-bg: #f5f9ff;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-bg));
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-yellow);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--dark-bg);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-content a:hover {
+            background: var(--primary-blue);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .window-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .close {
+            background-color: #ff5f57;
+        }
+
+        .minimize {
+            background-color: #ffbd2e;
+        }
+
+        .maximize {
+            background-color: #28ca42;
+        }
+
+        .hero {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(rgba(10, 25, 41, 0.9), rgba(10, 25, 41, 0.9)), url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-yellow), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #e0e0e0;
+        }
+
+        .video-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tech-video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-green));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .product-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-green);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .about-image {
+            background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .services {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-bg));
+            color: var(--text-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+        }
+
+        .contact {
+            background: var(--light-bg);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--accent-green);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        .inquiry-section {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 102, 204, 0.1);
+            border-radius: 10px;
+        }
+
+        .footer {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .made-with-love {
+            color: var(--accent-yellow);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/TMdwzxHG/Screenshot-20250818-002836-org-contentarcade-apps-logomaker-edit-317364725547927.jpg" alt="Kenteg Logo" class="logo-img">
+                <div class="logo">KENT<span>EG</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li class="dropdown">
+                    <a href="#more">More <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="https://forms.gle/EQ37DEmqmbRKiSbNA" target="_blank">Solar Installation</a>
+                        <a href="https://forms.gle/EQ37DEmqmbRKiSbNA" target="_blank">Electronics Repair</a>
+                        <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAV37VMJURE1VU1pNUlI5Mlc0OEVHMDk0UzYzUDlaMS4u&route=shorturl" target="_blank">Funding</a>
+                        <a href="https://x.com/kenteg_s?t=XM8WhBAwnS6ZJ0rBIBBB5A&s=09" target="_blank">KENTEG NEWS</a>
+                        <a href="#faq">FAQ</a>
+                    </div>
+                </li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="window-controls">
+                <div class="window-btn close"></div>
+                <div class="window-btn minimize"></div>
+                <div class="window-btn maximize"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Renewable Energy Innovation</h1>
+            <h2>Powering Africa's Future</h2>
+            <p>Kenteg is pioneering the future of sustainable technology with cutting-edge solutions for a greener world. Our inventions harness natural energy sources to power communities and transform lives.</p>
+            
+            <div class="video-container">
+                <video class="tech-video" autoplay loop muted playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-an-electronic-device-while-working-42813-large.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <a href="#products" class="btn">Explore Our Products</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </section>
+
+    <section id="products" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Innovative Products</h2>
+                <p>Discover our range of revolutionary renewable energy solutions designed for modern challenges.</p>
+            </div>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://i.ibb.co/h17TLTYs/Screenshot-20250818-002836-org-contentarcade-apps-logomaker-edit-317364725547927.jpg');"></div>
+                    <div class="product-content">
+                        <h3>LumaBottle</h3>
+                        <p>The revolutionary water bottle with integrated LED lighting and power bank capabilities. Perfect for outdoor adventures and emergency situations.</p>
+                        <a href="#contact" class="btn">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="product-content">
+                        <h3>FluxKinetic Generator</h3>
+                        <p>Harness kinetic energy with our portable generator. Perfect for off-grid power needs and emergency backup energy solutions.</p>
+                        <a href="#contact" class="btn">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="product-content">
+                        <h3>SunChaser Solar Tracker</h3>
+                        <p>Automated solar panel system that follows the sun for maximum energy efficiency. Increase your solar output by up to 40%.</p>
+                        <a href="#contact" class="btn">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive solutions for all your energy and technology needs.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3>Solar Installation</h3>
+                    <p>Professional solar panel installation for homes and businesses.</p>
+                    <a href="https://forms.gle/EQ37DEmqmbRKiSbNA" target="_blank" class="btn">Get Quote</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Electronics Repair</h3>
+                    <p>Expert repair services for all your electronic devices.</p>
+                    <a href="https://forms.gle/EQ37DEmqmbRKiSbNA" target="_blank" class="btn">Book Service</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Funding Solutions</h3>
+                    <p>Explore funding opportunities for your energy projects.</p>
+                    <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAV37VMJURE1VU1pNUlI5Mlc0OEVHMDk0UzYzUDlaMS4u&route=shorturl" target="_blank" class="btn">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Kenteg</h2>
+                <p>Learn about our mission to revolutionize renewable energy technology.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Pioneering Sustainable Innovation</h3>
+                    <p>Kenteg is a Namibian R&D initiative specializing in renewable energy solutions. Founded by visionary inventor Kenton Kooper, our mission is to develop affordable, accessible technology that addresses energy challenges in Africa and beyond.</p>
+                    <p>From the LumaBottle to our FluxKinetic generators, each invention reflects our commitment to a sustainable future. We focus on creating practical solutions that can make an immediate difference in people's lives.</p>
+                    <p>We believe that the future of energy lies in harnessing natural resources intelligently, and we're dedicated to leading that charge with innovative solutions that empower communities and protect our planet.</p>
+                    <a href="#contact" class="btn">Partner With Us</a>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch to learn more about our products and partnership opportunities.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> kentegindustrys@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +264 81 267 1769</p>
+                        <p><i class="fas fa-phone"></i> +27 72 431 9297</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Noordoewer, Namibia</p>
+                    </div>
+                    
+                    <div class="inquiry-section">
+                        <h3>Quick Inquiry</h3>
+                        <p>Have questions about our products or services?</p>
+                        <a href="https://forms.gle/ZQP4MiM5TvZwwcJK8" target="_blank" class="btn">Send Inquiry</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/kenteginvestments?igsh=ZHBiM3dlbGI3bG5y" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/kenteg_s?t=XM8WhBAwnS6ZJ0rBIBBB5A&s=09" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>Stay Updated</h3>
+                    <p>Follow us on social media for the latest news and updates:</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/kenteginvestments?igsh=ZHBiM3dlbGI3bG5y" target="_blank" class="btn" style="display: inline-flex; align-items: center; gap: 10px;">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://x.com/kenteg_s?t=XM8WhBAwnS6ZJ0rBIBBB5A&s=09" target="_blank" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 10px;">
+                            <i class="fab fa-x-twitter"></i> KENTEG NEWS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common questions about our products and services.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>What is the LumaBottle?</h3>
+                    <p>A smart water bottle with integrated LED lighting and power bank capabilities, perfect for outdoor use and emergencies.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>How does the FluxKinetic Generator work?</h3>
+                    <p>It converts kinetic energy from pedaling or hand-cranking into electrical power for charging devices.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Do you offer installation services?</h3>
+                    <p>Yes, we provide professional solar panel installation and electronics repair services.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>How can I partner with Kenteg?</h3>
+                    <p>Use our inquiry form to discuss partnership opportunities and collaborations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 All Rights Reserved. KENTEG INVESTMENTS CC</p>
+            <p class="made-with-love">Made with love by Kenton Kooper</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'var(--dark-bg)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--primary-blue), var(--dark-bg))';
+            }
+        });
+
+        // Video play/pause control
+        const video = document.querySelector('.tech-video');
+        video.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+    </script>
+</body>
+</html>
